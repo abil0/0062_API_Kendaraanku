@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.local
+*.log
+.DS_Store
+
+# Abaikan berkas lokal/cache Android yang mungkin tersisa saat berpindah branch di folder yang sama
+.gradle/
+.idea/
+app/
+build/
+local.properties
+
+.git-worktree-old.bak
