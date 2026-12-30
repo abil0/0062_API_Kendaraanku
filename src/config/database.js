@@ -13,6 +13,7 @@ const dialectOptions = useSsl
 
 const sequelizeOptions = {
   dialect: 'postgres',
+  dialectModule: require('pg'),
   logging: false,
   dialectOptions,
   pool: {
@@ -23,20 +24,17 @@ const sequelizeOptions = {
   }
 };
 
-const sequelize = new Sequelize(
-  process.env.DB_NAME,
-  process.env.DB_USER,
-  process.env.DB_PASSWORD,
-  {
-    host: process.env.DB_HOST,
-    port: Number(process.env.DB_PORT),
-    dialect: 'postgres',
-    dialectModule: require('pg'),
-    dialectOptions: process.env.DB_SSL === 'true'
-      ? { ssl: { require: true, rejectUnauthorized: false } }
-      : {},
-    logging: false,
-  }
-);
+const sequelize = process.env.DATABASE_URL
+  ? new Sequelize(process.env.DATABASE_URL, sequelizeOptions)
+  : new Sequelize(
+      process.env.DB_NAME,
+      process.env.DB_USER,
+      process.env.DB_PASSWORD,
+      {
+        ...sequelizeOptions,
+        host: process.env.DB_HOST,
+        port: Number(process.env.DB_PORT || 5432)
+      }
+    );
 
 module.exports = sequelize;

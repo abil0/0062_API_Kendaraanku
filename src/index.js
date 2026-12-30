@@ -15,6 +15,16 @@ app.use(helmet());
 app.use(cors());
 app.use(express.json({ limit: '1mb' }));
 
+app.get('/', (_req, res) => {
+  return res.status(200).json({
+    status: 'UP',
+    service: 'kendaraanku-api',
+    message: 'Kendaraanku API is running',
+    health: '/health',
+    api: '/api/v1'
+  });
+});
+
 app.get('/health', async (_req, res) => {
   try {
     await db.sequelize.authenticate();
